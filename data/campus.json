@@ -1,0 +1,443 @@
+{
+  "metadata": {
+    "title": "Sector académico central PUCP",
+    "source": "mapaPUCP-PABELLONES.pdf, adaptación Oficina de Comunicaciones FCAC-PUCP / 2023",
+    "notice": "Demostración académica. Nombres y disposición visual basados en el plano adjunto. Red peatonal esquemática y distancias ficticias; no usar para orientación real.",
+    "distanceType": "ficticia",
+    "measuredDistances": false,
+    "viewBox": "0 0 1548 840"
+  },
+  "nodes": [
+    {
+      "id": "principal",
+      "name": "Puerta peatonal principal",
+      "x": 950,
+      "y": 715,
+      "type": "location"
+    },
+    {
+      "id": "biblioteca",
+      "name": "Biblioteca Central",
+      "x": 866,
+      "y": 499,
+      "type": "location"
+    },
+    {
+      "id": "eeggcc",
+      "name": "Estudios Generales Ciencias · E",
+      "x": 555,
+      "y": 530,
+      "type": "location"
+    },
+    {
+      "id": "derecho",
+      "name": "Facultad de Derecho · D",
+      "x": 758,
+      "y": 440,
+      "type": "location"
+    },
+    {
+      "id": "sociales",
+      "name": "Facultad de Ciencias Sociales · J",
+      "x": 642,
+      "y": 505,
+      "type": "location"
+    },
+    {
+      "id": "fisica",
+      "name": "Sección Física · F",
+      "x": 482,
+      "y": 495,
+      "type": "location"
+    },
+    {
+      "id": "quimica",
+      "name": "Sección Química · Q",
+      "x": 405,
+      "y": 645,
+      "type": "location"
+    },
+    {
+      "id": "aulario",
+      "name": "Aulario · A",
+      "x": 288,
+      "y": 559,
+      "type": "location"
+    },
+    {
+      "id": "biblioteca-cia",
+      "name": "Biblioteca CIA · B",
+      "x": 337,
+      "y": 536,
+      "type": "location"
+    },
+    {
+      "id": "eeggll",
+      "name": "Estudios Generales Letras · L",
+      "x": 1085,
+      "y": 505,
+      "type": "location"
+    },
+    {
+      "id": "macgregor",
+      "name": "Complejo Felipe Mac Gregor · N",
+      "x": 990,
+      "y": 550,
+      "type": "location"
+    },
+    {
+      "id": "tinkuy",
+      "name": "Servicios Estudiantiles TINKUY",
+      "x": 1045,
+      "y": 530,
+      "type": "location"
+    },
+    {
+      "id": "arte",
+      "name": "Facultad de Arte y Diseño · Y",
+      "x": 1190,
+      "y": 522,
+      "type": "location"
+    },
+    {
+      "id": "educacion",
+      "name": "Facultad de Educación · R",
+      "x": 1120,
+      "y": 610,
+      "type": "location"
+    },
+    {
+      "id": "c1",
+      "name": "Cruce oeste",
+      "x": 308,
+      "y": 518,
+      "type": "junction"
+    },
+    {
+      "id": "c2",
+      "name": "Cruce Física",
+      "x": 480,
+      "y": 518,
+      "type": "junction"
+    },
+    {
+      "id": "c3",
+      "name": "Cruce Ciencias",
+      "x": 580,
+      "y": 518,
+      "type": "junction"
+    },
+    {
+      "id": "c4",
+      "name": "Cruce Tontódromo",
+      "x": 735,
+      "y": 518,
+      "type": "junction"
+    },
+    {
+      "id": "c5",
+      "name": "Cruce Biblioteca",
+      "x": 865,
+      "y": 518,
+      "type": "junction"
+    },
+    {
+      "id": "c6",
+      "name": "Cruce Mac Gregor",
+      "x": 950,
+      "y": 518,
+      "type": "junction"
+    },
+    {
+      "id": "c7",
+      "name": "Cruce Letras",
+      "x": 1110,
+      "y": 518,
+      "type": "junction"
+    },
+    {
+      "id": "s1",
+      "name": "Cruce sur oeste",
+      "x": 308,
+      "y": 660,
+      "type": "junction"
+    },
+    {
+      "id": "s2",
+      "name": "Cruce sur Ciencias",
+      "x": 580,
+      "y": 660,
+      "type": "junction"
+    },
+    {
+      "id": "s3",
+      "name": "Cruce sur principal",
+      "x": 950,
+      "y": 660,
+      "type": "junction"
+    },
+    {
+      "id": "s4",
+      "name": "Cruce sur Educación",
+      "x": 1130,
+      "y": 660,
+      "type": "junction"
+    },
+    {
+      "id": "n1",
+      "name": "Cruce norte Derecho",
+      "x": 735,
+      "y": 370,
+      "type": "junction"
+    },
+    {
+      "id": "n2",
+      "name": "Cruce norte Letras",
+      "x": 1110,
+      "y": 370,
+      "type": "junction"
+    }
+  ],
+  "edges": [
+    {
+      "id": "T01",
+      "to": "s3",
+      "distance": 35,
+      "bidirectional": true,
+      "distanceType": "ficticia",
+      "from": "principal"
+    },
+    {
+      "id": "T02",
+      "to": "c6",
+      "distance": 90,
+      "bidirectional": true,
+      "distanceType": "ficticia",
+      "from": "s3"
+    },
+    {
+      "id": "T03",
+      "to": "c5",
+      "distance": 55,
+      "bidirectional": true,
+      "distanceType": "ficticia",
+      "from": "c6"
+    },
+    {
+      "id": "T04",
+      "to": "biblioteca",
+      "distance": 15,
+      "bidirectional": true,
+      "distanceType": "ficticia",
+      "from": "c5"
+    },
+    {
+      "id": "T05",
+      "to": "c4",
+      "distance": 85,
+      "bidirectional": true,
+      "distanceType": "ficticia",
+      "from": "c5"
+    },
+    {
+      "id": "T06",
+      "to": "c3",
+      "distance": 95,
+      "bidirectional": true,
+      "distanceType": "ficticia",
+      "from": "c4"
+    },
+    {
+      "id": "T07",
+      "to": "c2",
+      "distance": 65,
+      "bidirectional": true,
+      "distanceType": "ficticia",
+      "from": "c3"
+    },
+    {
+      "id": "T08",
+      "to": "c1",
+      "distance": 105,
+      "bidirectional": true,
+      "distanceType": "ficticia",
+      "from": "c2"
+    },
+    {
+      "id": "T09",
+      "to": "aulario",
+      "distance": 30,
+      "bidirectional": true,
+      "distanceType": "ficticia",
+      "from": "c1"
+    },
+    {
+      "id": "T10",
+      "to": "biblioteca-cia",
+      "distance": 25,
+      "bidirectional": true,
+      "distanceType": "ficticia",
+      "from": "c1"
+    },
+    {
+      "id": "T11",
+      "to": "fisica",
+      "distance": 20,
+      "bidirectional": true,
+      "distanceType": "ficticia",
+      "from": "c2"
+    },
+    {
+      "id": "T12",
+      "to": "eeggcc",
+      "distance": 20,
+      "bidirectional": true,
+      "distanceType": "ficticia",
+      "from": "c3"
+    },
+    {
+      "id": "T13",
+      "to": "sociales",
+      "distance": 65,
+      "bidirectional": true,
+      "distanceType": "ficticia",
+      "from": "c4"
+    },
+    {
+      "id": "T14",
+      "to": "derecho",
+      "distance": 60,
+      "bidirectional": true,
+      "distanceType": "ficticia",
+      "from": "c4"
+    },
+    {
+      "id": "T15",
+      "to": "s1",
+      "distance": 90,
+      "bidirectional": true,
+      "distanceType": "ficticia",
+      "from": "c1"
+    },
+    {
+      "id": "T16",
+      "to": "quimica",
+      "distance": 60,
+      "bidirectional": true,
+      "distanceType": "ficticia",
+      "from": "s1"
+    },
+    {
+      "id": "T17",
+      "to": "s2",
+      "distance": 170,
+      "bidirectional": true,
+      "distanceType": "ficticia",
+      "from": "s1"
+    },
+    {
+      "id": "T18",
+      "to": "s3",
+      "distance": 230,
+      "bidirectional": true,
+      "distanceType": "ficticia",
+      "from": "s2"
+    },
+    {
+      "id": "T19",
+      "to": "c3",
+      "distance": 90,
+      "bidirectional": true,
+      "distanceType": "ficticia",
+      "from": "s2"
+    },
+    {
+      "id": "T20",
+      "to": "s4",
+      "distance": 115,
+      "bidirectional": true,
+      "distanceType": "ficticia",
+      "from": "s3"
+    },
+    {
+      "id": "T21",
+      "to": "c7",
+      "distance": 90,
+      "bidirectional": true,
+      "distanceType": "ficticia",
+      "from": "s4"
+    },
+    {
+      "id": "T22",
+      "to": "c6",
+      "distance": 100,
+      "bidirectional": true,
+      "distanceType": "ficticia",
+      "from": "c7"
+    },
+    {
+      "id": "T23",
+      "to": "eeggll",
+      "distance": 20,
+      "bidirectional": true,
+      "distanceType": "ficticia",
+      "from": "c7"
+    },
+    {
+      "id": "T24",
+      "to": "macgregor",
+      "distance": 35,
+      "bidirectional": true,
+      "distanceType": "ficticia",
+      "from": "c6"
+    },
+    {
+      "id": "T25",
+      "to": "tinkuy",
+      "distance": 60,
+      "bidirectional": true,
+      "distanceType": "ficticia",
+      "from": "c6"
+    },
+    {
+      "id": "T26",
+      "to": "arte",
+      "distance": 55,
+      "bidirectional": true,
+      "distanceType": "ficticia",
+      "from": "c7"
+    },
+    {
+      "id": "T27",
+      "to": "educacion",
+      "distance": 35,
+      "bidirectional": true,
+      "distanceType": "ficticia",
+      "from": "s4"
+    },
+    {
+      "id": "T28",
+      "to": "n1",
+      "distance": 95,
+      "bidirectional": true,
+      "distanceType": "ficticia",
+      "from": "c4"
+    },
+    {
+      "id": "T29",
+      "to": "n2",
+      "distance": 235,
+      "bidirectional": true,
+      "distanceType": "ficticia",
+      "from": "n1"
+    },
+    {
+      "id": "T30",
+      "to": "c7",
+      "distance": 95,
+      "bidirectional": true,
+      "distanceType": "ficticia",
+      "from": "n2"
+    }
+  ]
+}

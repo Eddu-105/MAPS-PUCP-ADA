@@ -1,0 +1,93 @@
+Desarrolla Maps PUCP, una aplicación web académica para el curso de
+Análisis y Diseño de Algoritmos. Trabaja hasta dejar una versión funcional,
+probada y documentada.
+
+MATERIALES Y ALCANCE
+
+- Usa como referencia la última propuesta del proyecto, el croquis y la rúbrica
+  adjuntos.
+- Revisa el repositorio antes de implementar. Si ya existe código, conserva lo
+  que funcione y adapta la estructura propuesta a lo que encuentres.
+- Usa HTML, CSS y JavaScript con módulos ES. Para un proyecto nuevo, mantén
+  la aplicación estática y guarda los datos del mapa en JSON.
+- Digitaliza un sector del campus que tenga destinos identificables, cruces y
+  caminos alternativos. Prioriza el sector marcado en el croquis, si existe.
+- Si algún dato falta, toma una decisión reversible y documéntala. Si falta
+  el croquis o es ilegible, crea un escenario de demostración identificado como
+  tal. Distingue las distancias medidas, estimadas y ficticias.
+
+FUNCIONALIDADES
+
+1. Muestra el mapa, las ubicaciones seleccionables y los senderos.
+2. Permite elegir origen y destino desde el mapa o desde un buscador.
+3. Muestra sugerencias por prefijo e ignora diferencias de mayúsculas y tildes.
+4. Dibuja la ruta mínima y muestra su distancia.
+5. Permite cerrar y reabrir uno o varios senderos. Si un sendero es
+   bidireccional, su cierre afecta ambos sentidos.
+6. Recalcula al cambiar el origen, el destino o los cierres. Compara la ruta
+   actual con la ruta sin cierres para el mismo origen y destino.
+7. Si el destino queda desconectado, muestra un mensaje y retira el recorrido
+   anterior del mapa.
+8. Incluye una forma de restablecer todos los cierres para repetir la demo.
+
+RESPONSABILIDAD DE CADA ALGORITMO
+
+- Dijkstra calcula y reconstruye la ruta interactiva con los cierres actuales.
+  Usa una cola de prioridad con montículo mínimo.
+- MergeSort y QuickSort ordenan el catálogo usando la misma clave normalizada.
+  Implementa ambos y compara sus resultados sobre las mismas entradas.
+- La búsqueda binaria localiza la primera posición que puede coincidir con
+  el prefijo. Recorre desde allí las coincidencias consecutivas.
+- Floyd–Warshall aplica programación dinámica para calcular distancias entre
+  todos los pares en escenarios fijos. Compáralas con Dijkstra usando el mismo
+  grafo y exactamente los mismos cierres.
+- La fuerza bruta enumera caminos simples en grafos de prueba pequeños para
+  verificar las distancias mínimas. Limita su uso a las pruebas.
+- Implementa los algoritmos estudiados de forma explícita, de modo que podamos
+  localizar, leer y explicar su código durante la exposición.
+
+ARQUITECTURA MODULAR
+
+Organiza el código por responsabilidad. Usa una estructura equivalente a esta
+si el repositorio parte de cero:
+
+  data/                         Datos del mapa y del catálogo
+  src/graph/                    Construcción y consultas del grafo
+  src/algorithms/paths/         Dijkstra, Floyd–Warshall y montículo mínimo
+  src/algorithms/search/        MergeSort, QuickSort y búsqueda binaria
+  src/features/routing/         Cálculo de ruta base, actual y diferencia
+  src/features/locations/       Normalización y sugerencias de ubicaciones
+  src/ui/                       Mapa, controles, buscador y mensajes
+  src/main.js                   Inicio y conexión de los módulos
+  tests/                        Pruebas y verificador por fuerza bruta
+
+Los algoritmos reciben datos y devuelven resultados sin depender del DOM.
+La interfaz recibe el resultado y dibuja el recorrido. Mantén el origen,
+el destino y los cierres en un estado común. Guarda el identificador de cada
+tramo en el grafo y úsalo también para dibujarlo y bloquearlo. Separa los
+datos del plano del código para que podamos ampliar el sector editando JSON.
+
+PRUEBAS Y CRITERIOS DE ENTREGA
+
+- Prueba el flujo completo desde el buscador y desde la selección en el mapa.
+- Verifica una ruta normal, un desvío, varios cierres simultáneos, un destino
+  aislado, la reapertura de senderos y un origen igual al destino.
+- Comprueba sugerencias con mayúsculas, tildes y prefijos sin coincidencias.
+- En grafos pequeños, compara Dijkstra y Floyd–Warshall con fuerza bruta.
+  Cuando haya empate, acepta caminos distintos si usan tramos habilitados
+  y tienen la misma distancia mínima.
+- Comprueba que MergeSort y QuickSort produzcan el mismo orden con los
+  mismos datos. Si reportas tiempos, indica el tamaño de la entrada y el
+  método de medición.
+- Ejecuta las pruebas y verifica el flujo principal en el navegador si
+  el entorno lo permite. Registra los comandos y los resultados reales.
+
+ENTREGA
+
+- Código funcional y README con instrucciones para ejecutar y probar.
+- En el README indica dónde se implementa cada algoritmo, su complejidad y
+  cómo agregar ubicaciones, cruces y senderos al mapa.
+- Incluye un guion breve de demostración con un origen, un destino y qué
+  tramos cerrar para mostrar el desvío y el aislamiento.
+- Al finalizar, resume lo implementado, las pruebas ejecutadas, las
+  decisiones tomadas por datos faltantes y cualquier punto pendiente.
