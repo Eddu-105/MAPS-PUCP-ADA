@@ -1,0 +1,16 @@
+
+> maps-pucp@1.0.0 test:stress
+> node --test tests/stress.test.js
+
+✔ Volumen: 100 nodos y 300 tramos (3.1371ms)
+✔ Volumen: 500 nodos y 1500 tramos (4.7095ms)
+✔ Volumen: 1000 nodos y 3000 tramos (3.8848ms)
+✔ Volumen: 5000 nodos y 15000 tramos (23.1454ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 931.437

@@ -99,3 +99,21 @@ Para probar en otro puerto si 4173 está ocupado: `$env:PORT=4193; npx playwrigh
 ## Restauración verificada
 
 El 6 de diciembre de 2026 se recuperó la versión completa del campus: 49 destinos y 88 senderos, con cálculo de rutas, cierres, reaperturas y algoritmos de verificación. Se ejecutaron de nuevo las pruebas de lógica y navegador. El registro está en `docs/VALIDACION.md`. La copia actual se distribuye en `maps-pucp.zip`.
+
+## Evidencias del proyecto
+
+La sección **Evidencias** de la aplicación muestra el benchmark real, los casos CP-01 a CP-05 con esperado frente a obtenido y los resultados de navegador. La metodología, límites y tablas completas se encuentran en [docs/EVIDENCIAS.md](docs/EVIDENCIAS.md).
+
+```powershell
+npm ci
+npx playwright install chromium
+npm run evidence:generate
+npm test
+npm run test:browser
+npm run evidence:report
+npm run evidence:capture
+```
+
+`npm run benchmark` genera mediciones de tiempo y memoria para 100, 500, 1.000 y 5.000 nodos; `npm run test:stress` prueba ese volumen. Floyd–Warshall se mide hasta 500 nodos y sus tamaños mayores se registran como omitidos. La fuerza bruta sigue limitada a pruebas pequeñas. Las evidencias son archivos de ejecuciones reales, no se recalculan al cambiar un sendero desde la interfaz.
+
+Datos: `data/evidence/benchmark.json`, `benchmark.csv`, `acceptance.json` y `browser.json`. Capturas y salidas: `docs/evidence/`. El generador del informe comprueba que los cinco casos, sus capturas y las pruebas de navegador existan antes de generar el reporte.

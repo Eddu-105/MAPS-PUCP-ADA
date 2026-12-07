@@ -1,0 +1,5 @@
+CP-01 PASSED | esperado: {"distance":215,"pathValid":true} | obtenido: {"distance":215,"pathValid":true}
+CP-02 PASSED | esperado: {"distance":500,"pathValid":true} | obtenido: {"distance":500,"pathValid":true}
+CP-03 PASSED | esperado: {"distance":710,"pathValid":true} | obtenido: {"distance":710,"pathValid":true}
+CP-04 PASSED | esperado: {"distance":"Sin conexión","nodes":0,"edges":0} | obtenido: {"distance":"Sin conexión","nodes":0,"edges":0}
+CP-05 PASSED | esperado: {"reopenedDistance":215,"resetDistance":215,"samePointDistance":0,"closedAfterReset":0} | obtenido: {"reopenedDistance":215,"resetDistance":215,"samePointDistance":0,"closedAfterReset":0}

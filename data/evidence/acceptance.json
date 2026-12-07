@@ -1,0 +1,130 @@
+{
+  "generatedAt": "2026-12-07T02:13:32.578Z",
+  "command": "npm run evidence:cases",
+  "graph": {
+    "nodes": 75,
+    "edges": 88
+  },
+  "status": "passed",
+  "cases": [
+    {
+      "id": "CP-01",
+      "name": "Ruta normal",
+      "input": {
+        "origin": "eeggcc",
+        "destination": "biblioteca",
+        "closed": []
+      },
+      "expected": {
+        "distance": 215,
+        "pathValid": true
+      },
+      "obtained": {
+        "distance": 215,
+        "pathValid": true
+      },
+      "status": "passed",
+      "error": null,
+      "screenshot": "docs/evidence/CP-01.png"
+    },
+    {
+      "id": "CP-02",
+      "name": "Desvío por cierre T05",
+      "input": {
+        "origin": "eeggcc",
+        "destination": "biblioteca",
+        "closed": [
+          "T05"
+        ]
+      },
+      "expected": {
+        "distance": 500,
+        "pathValid": true
+      },
+      "obtained": {
+        "distance": 500,
+        "pathValid": true
+      },
+      "status": "passed",
+      "error": null,
+      "screenshot": "docs/evidence/CP-02.png"
+    },
+    {
+      "id": "CP-03",
+      "name": "Cierres simultáneos T05 y T18",
+      "input": {
+        "origin": "eeggcc",
+        "destination": "biblioteca",
+        "closed": [
+          "T05",
+          "T18"
+        ]
+      },
+      "expected": {
+        "distance": 710,
+        "pathValid": true
+      },
+      "obtained": {
+        "distance": 710,
+        "pathValid": true
+      },
+      "status": "passed",
+      "error": null,
+      "screenshot": "docs/evidence/CP-03.png"
+    },
+    {
+      "id": "CP-04",
+      "name": "Destino aislado",
+      "input": {
+        "origin": "eeggcc",
+        "destination": "biblioteca",
+        "closed": [
+          "T04"
+        ]
+      },
+      "expected": {
+        "distance": "Sin conexión",
+        "nodes": 0,
+        "edges": 0
+      },
+      "obtained": {
+        "distance": "Sin conexión",
+        "nodes": 0,
+        "edges": 0
+      },
+      "status": "passed",
+      "error": null,
+      "screenshot": "docs/evidence/CP-04.png"
+    },
+    {
+      "id": "CP-05",
+      "name": "Reapertura, restablecimiento e identidad",
+      "input": {
+        "origin": "eeggcc",
+        "destination": "biblioteca",
+        "steps": [
+          "cerrar T04",
+          "reabrir T04",
+          "cerrar T05",
+          "restablecer",
+          "igualar extremos"
+        ]
+      },
+      "expected": {
+        "reopenedDistance": 215,
+        "resetDistance": 215,
+        "samePointDistance": 0,
+        "closedAfterReset": 0
+      },
+      "obtained": {
+        "reopenedDistance": 215,
+        "resetDistance": 215,
+        "samePointDistance": 0,
+        "closedAfterReset": 0
+      },
+      "status": "passed",
+      "error": null,
+      "screenshot": "docs/evidence/CP-05.png"
+    }
+  ]
+}

@@ -1,0 +1,1006 @@
+{
+  "generatedAt": "2026-12-07T02:12:09.162Z",
+  "environment": {
+    "node": "v24.16.0",
+    "platform": "win32",
+    "architecture": "x64",
+    "cpu": "Intel(R) Core(TM) Ultra 9 275HX",
+    "logicalCpus": 24
+  },
+  "method": {
+    "seed": 20261206,
+    "warmups": 1,
+    "repetitions": 5,
+    "timer": "performance.now() en procesos Node aislados por algoritmo y tamaño",
+    "timeUnit": "ms por lote: 10 rutas Dijkstra, 100 consultas de prefijo o una ejecución del resto",
+    "memory": "Medianas de heapUsed y RSS totales del proceso inmediatamente después de la operación. No son memoria exclusiva del algoritmo ni memoria pico. heapDelta es la diferencia antes/después, puede incluir GC.",
+    "scope": "Generación de entradas, preparación del grafo y verificaciones fuera del cronómetro. Construcción del grafo se mide como operación separada. Mismos datos y semilla por tamaño; resultados contrastados con distancias analíticas y orden esperado.",
+    "limitations": "Un equipo, grafos dispersos sintéticos y catálogos seudoaleatorios; no representa todos los casos ni un benchmark del DOM. No comparar directamente lotes con distinta cantidad de operaciones. Fuerza bruta se limita a grafos pequeños de pruebas."
+  },
+  "rows": [
+    {
+      "algorithm": "graph",
+      "size": 100,
+      "edges": 300,
+      "operations": 1,
+      "samples": [
+        {
+          "elapsedMs": 0.1822000000000017,
+          "heapUsedAfterBytes": 4557160,
+          "heapDeltaBytes": 147600,
+          "rssAfterBytes": 48590848
+        },
+        {
+          "elapsedMs": 0.13309999999999889,
+          "heapUsedAfterBytes": 4552056,
+          "heapDeltaBytes": 144224,
+          "rssAfterBytes": 48599040
+        },
+        {
+          "elapsedMs": 0.21540000000000248,
+          "heapUsedAfterBytes": 4552160,
+          "heapDeltaBytes": 144224,
+          "rssAfterBytes": 48603136
+        },
+        {
+          "elapsedMs": 0.15440000000000254,
+          "heapUsedAfterBytes": 4552328,
+          "heapDeltaBytes": 144272,
+          "rssAfterBytes": 48726016
+        },
+        {
+          "elapsedMs": 0.14330000000000354,
+          "heapUsedAfterBytes": 4552840,
+          "heapDeltaBytes": 144616,
+          "rssAfterBytes": 48943104
+        }
+      ],
+      "status": "passed",
+      "label": "Construcción del grafo",
+      "medianMs": 0.15440000000000254,
+      "medianHeapUsedBytes": 4552328,
+      "medianHeapDeltaBytes": 144272,
+      "medianRssBytes": 48603136
+    },
+    {
+      "algorithm": "dijkstra",
+      "size": 100,
+      "edges": 300,
+      "operations": 10,
+      "samples": [
+        {
+          "elapsedMs": 0.5645999999999987,
+          "heapUsedAfterBytes": 5056712,
+          "heapDeltaBytes": 569712,
+          "rssAfterBytes": 49328128
+        },
+        {
+          "elapsedMs": 1.6925999999999988,
+          "heapUsedAfterBytes": 5102720,
+          "heapDeltaBytes": 635280,
+          "rssAfterBytes": 49770496
+        },
+        {
+          "elapsedMs": 1.4466000000000037,
+          "heapUsedAfterBytes": 5075416,
+          "heapDeltaBytes": 636104,
+          "rssAfterBytes": 49815552
+        },
+        {
+          "elapsedMs": 1.6111999999999966,
+          "heapUsedAfterBytes": 5077488,
+          "heapDeltaBytes": 631768,
+          "rssAfterBytes": 49815552
+        },
+        {
+          "elapsedMs": 1.6216000000000008,
+          "heapUsedAfterBytes": 5074256,
+          "heapDeltaBytes": 631008,
+          "rssAfterBytes": 49823744
+        }
+      ],
+      "status": "passed",
+      "label": "Dijkstra",
+      "medianMs": 1.6111999999999966,
+      "medianHeapUsedBytes": 5075416,
+      "medianHeapDeltaBytes": 631768,
+      "medianRssBytes": 49815552
+    },
+    {
+      "algorithm": "floyd",
+      "size": 100,
+      "edges": 300,
+      "operations": 1,
+      "samples": [
+        {
+          "elapsedMs": 3.796199999999999,
+          "heapUsedAfterBytes": 5438376,
+          "heapDeltaBytes": 1015728,
+          "rssAfterBytes": 50163712
+        },
+        {
+          "elapsedMs": 3.436,
+          "heapUsedAfterBytes": 5484160,
+          "heapDeltaBytes": 712576,
+          "rssAfterBytes": 52301824
+        },
+        {
+          "elapsedMs": 3.5508999999999986,
+          "heapUsedAfterBytes": 5831616,
+          "heapDeltaBytes": 1403512,
+          "rssAfterBytes": 52314112
+        },
+        {
+          "elapsedMs": 3.4969000000000037,
+          "heapUsedAfterBytes": 4908352,
+          "heapDeltaBytes": 480128,
+          "rssAfterBytes": 52375552
+        },
+        {
+          "elapsedMs": 8.770200000000003,
+          "heapUsedAfterBytes": 5358088,
+          "heapDeltaBytes": 929696,
+          "rssAfterBytes": 52469760
+        }
+      ],
+      "status": "passed",
+      "label": "Floyd–Warshall",
+      "medianMs": 3.5508999999999986,
+      "medianHeapUsedBytes": 5438376,
+      "medianHeapDeltaBytes": 929696,
+      "medianRssBytes": 52314112
+    },
+    {
+      "algorithm": "merge",
+      "size": 100,
+      "edges": 300,
+      "operations": 1,
+      "samples": [
+        {
+          "elapsedMs": 0.06929999999999836,
+          "heapUsedAfterBytes": 4481232,
+          "heapDeltaBytes": 68768,
+          "rssAfterBytes": 48603136
+        },
+        {
+          "elapsedMs": 0.04899999999999949,
+          "heapUsedAfterBytes": 4476128,
+          "heapDeltaBytes": 65392,
+          "rssAfterBytes": 48881664
+        },
+        {
+          "elapsedMs": 0.03340000000000032,
+          "heapUsedAfterBytes": 4482968,
+          "heapDeltaBytes": 63808,
+          "rssAfterBytes": 48799744
+        },
+        {
+          "elapsedMs": 0.03170000000000073,
+          "heapUsedAfterBytes": 4483136,
+          "heapDeltaBytes": 63856,
+          "rssAfterBytes": 48807936
+        },
+        {
+          "elapsedMs": 0.03170000000000073,
+          "heapUsedAfterBytes": 4483648,
+          "heapDeltaBytes": 64200,
+          "rssAfterBytes": 48848896
+        }
+      ],
+      "status": "passed",
+      "label": "MergeSort",
+      "medianMs": 0.03340000000000032,
+      "medianHeapUsedBytes": 4482968,
+      "medianHeapDeltaBytes": 64200,
+      "medianRssBytes": 48807936
+    },
+    {
+      "algorithm": "quick",
+      "size": 100,
+      "edges": 300,
+      "operations": 1,
+      "samples": [
+        {
+          "elapsedMs": 0.06409999999999982,
+          "heapUsedAfterBytes": 4513640,
+          "heapDeltaBytes": 96384,
+          "rssAfterBytes": 48590848
+        },
+        {
+          "elapsedMs": 0.06700000000000017,
+          "heapUsedAfterBytes": 4508648,
+          "heapDeltaBytes": 93008,
+          "rssAfterBytes": 48840704
+        },
+        {
+          "elapsedMs": 0.06080000000000041,
+          "heapUsedAfterBytes": 4508752,
+          "heapDeltaBytes": 93008,
+          "rssAfterBytes": 48943104
+        },
+        {
+          "elapsedMs": 0.04369999999999408,
+          "heapUsedAfterBytes": 4508920,
+          "heapDeltaBytes": 93056,
+          "rssAfterBytes": 49242112
+        },
+        {
+          "elapsedMs": 0.0437999999999974,
+          "heapUsedAfterBytes": 4509432,
+          "heapDeltaBytes": 93400,
+          "rssAfterBytes": 49446912
+        }
+      ],
+      "status": "passed",
+      "label": "QuickSort",
+      "medianMs": 0.06080000000000041,
+      "medianHeapUsedBytes": 4508920,
+      "medianHeapDeltaBytes": 93056,
+      "medianRssBytes": 48943104
+    },
+    {
+      "algorithm": "prefix",
+      "size": 100,
+      "edges": 300,
+      "operations": 100,
+      "samples": [
+        {
+          "elapsedMs": 0.09049999999999869,
+          "heapUsedAfterBytes": 4456848,
+          "heapDeltaBytes": 35256,
+          "rssAfterBytes": 48250880
+        },
+        {
+          "elapsedMs": 0.0876000000000019,
+          "heapUsedAfterBytes": 4452000,
+          "heapDeltaBytes": 32136,
+          "rssAfterBytes": 48390144
+        },
+        {
+          "elapsedMs": 0.07249999999999801,
+          "heapUsedAfterBytes": 4457768,
+          "heapDeltaBytes": 37752,
+          "rssAfterBytes": 48590848
+        },
+        {
+          "elapsedMs": 0.05760000000000076,
+          "heapUsedAfterBytes": 4457456,
+          "heapDeltaBytes": 30584,
+          "rssAfterBytes": 48418816
+        },
+        {
+          "elapsedMs": 0.09209999999999496,
+          "heapUsedAfterBytes": 4802496,
+          "heapDeltaBytes": 375296,
+          "rssAfterBytes": 48553984
+        }
+      ],
+      "status": "passed",
+      "label": "Búsqueda por prefijo",
+      "medianMs": 0.0876000000000019,
+      "medianHeapUsedBytes": 4457456,
+      "medianHeapDeltaBytes": 35256,
+      "medianRssBytes": 48418816
+    },
+    {
+      "algorithm": "graph",
+      "size": 500,
+      "edges": 1500,
+      "operations": 1,
+      "samples": [
+        {
+          "elapsedMs": 0.6739000000000033,
+          "heapUsedAfterBytes": 5683600,
+          "heapDeltaBytes": 690032,
+          "rssAfterBytes": 50659328
+        },
+        {
+          "elapsedMs": 0.6859999999999928,
+          "heapUsedAfterBytes": 5684912,
+          "heapDeltaBytes": 692176,
+          "rssAfterBytes": 50896896
+        },
+        {
+          "elapsedMs": 0.7426999999999992,
+          "heapUsedAfterBytes": 5704520,
+          "heapDeltaBytes": 711680,
+          "rssAfterBytes": 50466816
+        },
+        {
+          "elapsedMs": 0.35360000000000014,
+          "heapUsedAfterBytes": 5630888,
+          "heapDeltaBytes": 617592,
+          "rssAfterBytes": 50569216
+        },
+        {
+          "elapsedMs": 0.3626000000000005,
+          "heapUsedAfterBytes": 5631400,
+          "heapDeltaBytes": 617936,
+          "rssAfterBytes": 50630656
+        }
+      ],
+      "status": "passed",
+      "label": "Construcción del grafo",
+      "medianMs": 0.6739000000000033,
+      "medianHeapUsedBytes": 5683600,
+      "medianHeapDeltaBytes": 690032,
+      "medianRssBytes": 50630656
+    },
+    {
+      "algorithm": "dijkstra",
+      "size": 500,
+      "edges": 1500,
+      "operations": 10,
+      "samples": [
+        {
+          "elapsedMs": 3.584000000000003,
+          "heapUsedAfterBytes": 5916632,
+          "heapDeltaBytes": 866200,
+          "rssAfterBytes": 53882880
+        },
+        {
+          "elapsedMs": 3.322800000000001,
+          "heapUsedAfterBytes": 5870960,
+          "heapDeltaBytes": 831608,
+          "rssAfterBytes": 54099968
+        },
+        {
+          "elapsedMs": 2.0912000000000006,
+          "heapUsedAfterBytes": 6969160,
+          "heapDeltaBytes": 1920216,
+          "rssAfterBytes": 53211136
+        },
+        {
+          "elapsedMs": 5.474000000000004,
+          "heapUsedAfterBytes": 5965512,
+          "heapDeltaBytes": 910848,
+          "rssAfterBytes": 53981184
+        },
+        {
+          "elapsedMs": 3.985200000000006,
+          "heapUsedAfterBytes": 5896168,
+          "heapDeltaBytes": 846152,
+          "rssAfterBytes": 54775808
+        }
+      ],
+      "status": "passed",
+      "label": "Dijkstra",
+      "medianMs": 3.584000000000003,
+      "medianHeapUsedBytes": 5916632,
+      "medianHeapDeltaBytes": 866200,
+      "medianRssBytes": 53981184
+    },
+    {
+      "algorithm": "floyd",
+      "size": 500,
+      "edges": 1500,
+      "operations": 1,
+      "samples": [
+        {
+          "elapsedMs": 158.63340000000002,
+          "heapUsedAfterBytes": 12926736,
+          "heapDeltaBytes": 7917696,
+          "rssAfterBytes": 62877696
+        },
+        {
+          "elapsedMs": 154.7117,
+          "heapUsedAfterBytes": 12780328,
+          "heapDeltaBytes": 7367912,
+          "rssAfterBytes": 67026944
+        },
+        {
+          "elapsedMs": 154.94150000000002,
+          "heapUsedAfterBytes": 7502224,
+          "heapDeltaBytes": 2487552,
+          "rssAfterBytes": 68124672
+        },
+        {
+          "elapsedMs": 158.4946,
+          "heapUsedAfterBytes": 7437984,
+          "heapDeltaBytes": 2423192,
+          "rssAfterBytes": 68960256
+        },
+        {
+          "elapsedMs": 159.10810000000004,
+          "heapUsedAfterBytes": 17901768,
+          "heapDeltaBytes": 12886736,
+          "rssAfterBytes": 73093120
+        }
+      ],
+      "status": "passed",
+      "label": "Floyd–Warshall",
+      "medianMs": 158.4946,
+      "medianHeapUsedBytes": 12780328,
+      "medianHeapDeltaBytes": 7367912,
+      "medianRssBytes": 68124672
+    },
+    {
+      "algorithm": "merge",
+      "size": 500,
+      "edges": 1500,
+      "operations": 1,
+      "samples": [
+        {
+          "elapsedMs": 0.21799999999999642,
+          "heapUsedAfterBytes": 5353464,
+          "heapDeltaBytes": 360056,
+          "rssAfterBytes": 50290688
+        },
+        {
+          "elapsedMs": 0.22860000000000014,
+          "heapUsedAfterBytes": 5348416,
+          "heapDeltaBytes": 356736,
+          "rssAfterBytes": 50606080
+        },
+        {
+          "elapsedMs": 0.25150000000000006,
+          "heapUsedAfterBytes": 5349824,
+          "heapDeltaBytes": 358040,
+          "rssAfterBytes": 50675712
+        },
+        {
+          "elapsedMs": 0.2072999999999965,
+          "heapUsedAfterBytes": 5348656,
+          "heapDeltaBytes": 356784,
+          "rssAfterBytes": 50741248
+        },
+        {
+          "elapsedMs": 0.23239999999999839,
+          "heapUsedAfterBytes": 5349168,
+          "heapDeltaBytes": 357128,
+          "rssAfterBytes": 50745344
+        }
+      ],
+      "status": "passed",
+      "label": "MergeSort",
+      "medianMs": 0.22860000000000014,
+      "medianHeapUsedBytes": 5349168,
+      "medianHeapDeltaBytes": 357128,
+      "medianRssBytes": 50675712
+    },
+    {
+      "algorithm": "quick",
+      "size": 500,
+      "edges": 1500,
+      "operations": 1,
+      "samples": [
+        {
+          "elapsedMs": 0.28240000000000265,
+          "heapUsedAfterBytes": 5769664,
+          "heapDeltaBytes": 755184,
+          "rssAfterBytes": 50868224
+        },
+        {
+          "elapsedMs": 0.24930000000000518,
+          "heapUsedAfterBytes": 5763480,
+          "heapDeltaBytes": 750800,
+          "rssAfterBytes": 51089408
+        },
+        {
+          "elapsedMs": 0.25910000000000366,
+          "heapUsedAfterBytes": 5763584,
+          "heapDeltaBytes": 750800,
+          "rssAfterBytes": 51113984
+        },
+        {
+          "elapsedMs": 0.2710000000000008,
+          "heapUsedAfterBytes": 5763752,
+          "heapDeltaBytes": 750848,
+          "rssAfterBytes": 51175424
+        },
+        {
+          "elapsedMs": 0.27649999999999864,
+          "heapUsedAfterBytes": 5764264,
+          "heapDeltaBytes": 751192,
+          "rssAfterBytes": 51191808
+        }
+      ],
+      "status": "passed",
+      "label": "QuickSort",
+      "medianMs": 0.2710000000000008,
+      "medianHeapUsedBytes": 5763752,
+      "medianHeapDeltaBytes": 750848,
+      "medianRssBytes": 51113984
+    },
+    {
+      "algorithm": "prefix",
+      "size": 500,
+      "edges": 1500,
+      "operations": 100,
+      "samples": [
+        {
+          "elapsedMs": 0.08190000000000452,
+          "heapUsedAfterBytes": 5037416,
+          "heapDeltaBytes": 35952,
+          "rssAfterBytes": 51019776
+        },
+        {
+          "elapsedMs": 0.10799999999999699,
+          "heapUsedAfterBytes": 5037328,
+          "heapDeltaBytes": 37832,
+          "rssAfterBytes": 50810880
+        },
+        {
+          "elapsedMs": 0.05530000000000257,
+          "heapUsedAfterBytes": 5036120,
+          "heapDeltaBytes": 31144,
+          "rssAfterBytes": 50933760
+        },
+        {
+          "elapsedMs": 0.08029999999999404,
+          "heapUsedAfterBytes": 5041392,
+          "heapDeltaBytes": 36136,
+          "rssAfterBytes": 50954240
+        },
+        {
+          "elapsedMs": 0.05089999999999861,
+          "heapUsedAfterBytes": 5036800,
+          "heapDeltaBytes": 31536,
+          "rssAfterBytes": 51003392
+        }
+      ],
+      "status": "passed",
+      "label": "Búsqueda por prefijo",
+      "medianMs": 0.08029999999999404,
+      "medianHeapUsedBytes": 5037328,
+      "medianHeapDeltaBytes": 35952,
+      "medianRssBytes": 50954240
+    },
+    {
+      "algorithm": "graph",
+      "size": 1000,
+      "edges": 3000,
+      "operations": 1,
+      "samples": [
+        {
+          "elapsedMs": 1.5150000000000006,
+          "heapUsedAfterBytes": 7083840,
+          "heapDeltaBytes": 1386120,
+          "rssAfterBytes": 54423552
+        },
+        {
+          "elapsedMs": 1.3326999999999884,
+          "heapUsedAfterBytes": 7079800,
+          "heapDeltaBytes": 1384224,
+          "rssAfterBytes": 54550528
+        },
+        {
+          "elapsedMs": 1.2976999999999919,
+          "heapUsedAfterBytes": 7079904,
+          "heapDeltaBytes": 1384224,
+          "rssAfterBytes": 54935552
+        },
+        {
+          "elapsedMs": 1.522599999999997,
+          "heapUsedAfterBytes": 7087744,
+          "heapDeltaBytes": 1391944,
+          "rssAfterBytes": 54386688
+        },
+        {
+          "elapsedMs": 0.6452999999999918,
+          "heapUsedAfterBytes": 6792712,
+          "heapDeltaBytes": 756720,
+          "rssAfterBytes": 54239232
+        }
+      ],
+      "status": "passed",
+      "label": "Construcción del grafo",
+      "medianMs": 1.3326999999999884,
+      "medianHeapUsedBytes": 7079904,
+      "medianHeapDeltaBytes": 1384224,
+      "medianRssBytes": 54423552
+    },
+    {
+      "algorithm": "dijkstra",
+      "size": 1000,
+      "edges": 3000,
+      "operations": 10,
+      "samples": [
+        {
+          "elapsedMs": 10.047899999999998,
+          "heapUsedAfterBytes": 7427152,
+          "heapDeltaBytes": 1682520,
+          "rssAfterBytes": 56954880
+        },
+        {
+          "elapsedMs": 7.425700000000006,
+          "heapUsedAfterBytes": 7485136,
+          "heapDeltaBytes": 1732160,
+          "rssAfterBytes": 56487936
+        },
+        {
+          "elapsedMs": 6.709400000000002,
+          "heapUsedAfterBytes": 7430408,
+          "heapDeltaBytes": 1676208,
+          "rssAfterBytes": 56483840
+        },
+        {
+          "elapsedMs": 6.289199999999994,
+          "heapUsedAfterBytes": 7433160,
+          "heapDeltaBytes": 1678576,
+          "rssAfterBytes": 56528896
+        },
+        {
+          "elapsedMs": 6.076499999999996,
+          "heapUsedAfterBytes": 7493656,
+          "heapDeltaBytes": 1738256,
+          "rssAfterBytes": 56561664
+        }
+      ],
+      "status": "passed",
+      "label": "Dijkstra",
+      "medianMs": 6.709400000000002,
+      "medianHeapUsedBytes": 7433160,
+      "medianHeapDeltaBytes": 1682520,
+      "medianRssBytes": 56528896
+    },
+    {
+      "algorithm": "floyd",
+      "label": "Floyd–Warshall",
+      "size": 1000,
+      "edges": 3000,
+      "status": "skipped",
+      "reason": "Límite declarado: Floyd–Warshall se mide hasta 500 nodos por su costo O(V³)."
+    },
+    {
+      "algorithm": "merge",
+      "size": 1000,
+      "edges": 3000,
+      "operations": 1,
+      "samples": [
+        {
+          "elapsedMs": 0.465600000000002,
+          "heapUsedAfterBytes": 6458952,
+          "heapDeltaBytes": 762528,
+          "rssAfterBytes": 52613120
+        },
+        {
+          "elapsedMs": 0.43480000000000274,
+          "heapUsedAfterBytes": 6453208,
+          "heapDeltaBytes": 758472,
+          "rssAfterBytes": 52903936
+        },
+        {
+          "elapsedMs": 0.40980000000000416,
+          "heapUsedAfterBytes": 6453312,
+          "heapDeltaBytes": 758472,
+          "rssAfterBytes": 53293056
+        },
+        {
+          "elapsedMs": 0.4819000000000031,
+          "heapUsedAfterBytes": 6459200,
+          "heapDeltaBytes": 764240,
+          "rssAfterBytes": 53092352
+        },
+        {
+          "elapsedMs": 0.44590000000000174,
+          "heapUsedAfterBytes": 6452088,
+          "heapDeltaBytes": 758864,
+          "rssAfterBytes": 53178368
+        }
+      ],
+      "status": "passed",
+      "label": "MergeSort",
+      "medianMs": 0.44590000000000174,
+      "medianHeapUsedBytes": 6453312,
+      "medianHeapDeltaBytes": 758864,
+      "medianRssBytes": 53092352
+    },
+    {
+      "algorithm": "quick",
+      "size": 1000,
+      "edges": 3000,
+      "operations": 1,
+      "samples": [
+        {
+          "elapsedMs": 0.2798999999999978,
+          "heapUsedAfterBytes": 7119280,
+          "heapDeltaBytes": 1401048,
+          "rssAfterBytes": 53624832
+        },
+        {
+          "elapsedMs": 0.290300000000002,
+          "heapUsedAfterBytes": 7113872,
+          "heapDeltaBytes": 1397368,
+          "rssAfterBytes": 53723136
+        },
+        {
+          "elapsedMs": 0.303600000000003,
+          "heapUsedAfterBytes": 7113976,
+          "heapDeltaBytes": 1397368,
+          "rssAfterBytes": 53907456
+        },
+        {
+          "elapsedMs": 0.32209999999999894,
+          "heapUsedAfterBytes": 7114144,
+          "heapDeltaBytes": 1397416,
+          "rssAfterBytes": 54059008
+        },
+        {
+          "elapsedMs": 0.27769999999999584,
+          "heapUsedAfterBytes": 7114656,
+          "heapDeltaBytes": 1397760,
+          "rssAfterBytes": 54341632
+        }
+      ],
+      "status": "passed",
+      "label": "QuickSort",
+      "medianMs": 0.290300000000002,
+      "medianHeapUsedBytes": 7114144,
+      "medianHeapDeltaBytes": 1397416,
+      "medianRssBytes": 53907456
+    },
+    {
+      "algorithm": "prefix",
+      "size": 1000,
+      "edges": 3000,
+      "operations": 100,
+      "samples": [
+        {
+          "elapsedMs": 0.09779999999999944,
+          "heapUsedAfterBytes": 5743984,
+          "heapDeltaBytes": 39528,
+          "rssAfterBytes": 51777536
+        },
+        {
+          "elapsedMs": 0.10310000000000485,
+          "heapUsedAfterBytes": 5733200,
+          "heapDeltaBytes": 31376,
+          "rssAfterBytes": 51986432
+        },
+        {
+          "elapsedMs": 0.0648000000000053,
+          "heapUsedAfterBytes": 5742416,
+          "heapDeltaBytes": 29776,
+          "rssAfterBytes": 51863552
+        },
+        {
+          "elapsedMs": 0.057900000000003615,
+          "heapUsedAfterBytes": 5742584,
+          "heapDeltaBytes": 29824,
+          "rssAfterBytes": 52133888
+        },
+        {
+          "elapsedMs": 0.06289999999999907,
+          "heapUsedAfterBytes": 5743168,
+          "heapDeltaBytes": 30168,
+          "rssAfterBytes": 52187136
+        }
+      ],
+      "status": "passed",
+      "label": "Búsqueda por prefijo",
+      "medianMs": 0.0648000000000053,
+      "medianHeapUsedBytes": 5742584,
+      "medianHeapDeltaBytes": 30168,
+      "medianRssBytes": 51986432
+    },
+    {
+      "algorithm": "graph",
+      "size": 5000,
+      "edges": 15000,
+      "operations": 1,
+      "samples": [
+        {
+          "elapsedMs": 3.3963000000000036,
+          "heapUsedAfterBytes": 17970576,
+          "heapDeltaBytes": 6459360,
+          "rssAfterBytes": 71442432
+        },
+        {
+          "elapsedMs": 3.4183999999999912,
+          "heapUsedAfterBytes": 17978440,
+          "heapDeltaBytes": 6467992,
+          "rssAfterBytes": 72642560
+        },
+        {
+          "elapsedMs": 6.1688000000000045,
+          "heapUsedAfterBytes": 18368800,
+          "heapDeltaBytes": 6857168,
+          "rssAfterBytes": 72642560
+        },
+        {
+          "elapsedMs": 3.512200000000007,
+          "heapUsedAfterBytes": 17929600,
+          "heapDeltaBytes": 6398288,
+          "rssAfterBytes": 72708096
+        },
+        {
+          "elapsedMs": 3.1632000000000033,
+          "heapUsedAfterBytes": 17930112,
+          "heapDeltaBytes": 6398632,
+          "rssAfterBytes": 72941568
+        }
+      ],
+      "status": "passed",
+      "label": "Construcción del grafo",
+      "medianMs": 3.4183999999999912,
+      "medianHeapUsedBytes": 17970576,
+      "medianHeapDeltaBytes": 6459360,
+      "medianRssBytes": 72642560
+    },
+    {
+      "algorithm": "dijkstra",
+      "size": 5000,
+      "edges": 15000,
+      "operations": 10,
+      "samples": [
+        {
+          "elapsedMs": 18.332099999999997,
+          "heapUsedAfterBytes": 16029224,
+          "heapDeltaBytes": 4434104,
+          "rssAfterBytes": 75808768
+        },
+        {
+          "elapsedMs": 25.91279999999999,
+          "heapUsedAfterBytes": 21654808,
+          "heapDeltaBytes": 10080992,
+          "rssAfterBytes": 77463552
+        },
+        {
+          "elapsedMs": 23.797399999999982,
+          "heapUsedAfterBytes": 25638816,
+          "heapDeltaBytes": 14063224,
+          "rssAfterBytes": 80797696
+        },
+        {
+          "elapsedMs": 26.274100000000004,
+          "heapUsedAfterBytes": 24063832,
+          "heapDeltaBytes": 12442952,
+          "rssAfterBytes": 88887296
+        },
+        {
+          "elapsedMs": 27.94399999999999,
+          "heapUsedAfterBytes": 22959256,
+          "heapDeltaBytes": 11382736,
+          "rssAfterBytes": 88887296
+        }
+      ],
+      "status": "passed",
+      "label": "Dijkstra",
+      "medianMs": 25.91279999999999,
+      "medianHeapUsedBytes": 22959256,
+      "medianHeapDeltaBytes": 11382736,
+      "medianRssBytes": 80797696
+    },
+    {
+      "algorithm": "floyd",
+      "label": "Floyd–Warshall",
+      "size": 5000,
+      "edges": 15000,
+      "status": "skipped",
+      "reason": "Límite declarado: Floyd–Warshall se mide hasta 500 nodos por su costo O(V³)."
+    },
+    {
+      "algorithm": "merge",
+      "size": 5000,
+      "edges": 15000,
+      "operations": 1,
+      "samples": [
+        {
+          "elapsedMs": 2.1494,
+          "heapUsedAfterBytes": 15859720,
+          "heapDeltaBytes": 4348600,
+          "rssAfterBytes": 70443008
+        },
+        {
+          "elapsedMs": 1.9962000000000018,
+          "heapUsedAfterBytes": 15855680,
+          "heapDeltaBytes": 4346704,
+          "rssAfterBytes": 70443008
+        },
+        {
+          "elapsedMs": 2.0167999999999893,
+          "heapUsedAfterBytes": 15855784,
+          "heapDeltaBytes": 4346704,
+          "rssAfterBytes": 70549504
+        },
+        {
+          "elapsedMs": 2.408999999999992,
+          "heapUsedAfterBytes": 15855952,
+          "heapDeltaBytes": 4346752,
+          "rssAfterBytes": 70307840
+        },
+        {
+          "elapsedMs": 2.2069999999999936,
+          "heapUsedAfterBytes": 15856464,
+          "heapDeltaBytes": 4347096,
+          "rssAfterBytes": 70377472
+        }
+      ],
+      "status": "passed",
+      "label": "MergeSort",
+      "medianMs": 2.1494,
+      "medianHeapUsedBytes": 15855952,
+      "medianHeapDeltaBytes": 4346752,
+      "medianRssBytes": 70443008
+    },
+    {
+      "algorithm": "quick",
+      "size": 5000,
+      "edges": 15000,
+      "operations": 1,
+      "samples": [
+        {
+          "elapsedMs": 1.4588999999999999,
+          "heapUsedAfterBytes": 15607392,
+          "heapDeltaBytes": 4081784,
+          "rssAfterBytes": 73314304
+        },
+        {
+          "elapsedMs": 1.5934999999999988,
+          "heapUsedAfterBytes": 15603352,
+          "heapDeltaBytes": 4079888,
+          "rssAfterBytes": 73003008
+        },
+        {
+          "elapsedMs": 1.5082000000000022,
+          "heapUsedAfterBytes": 15603456,
+          "heapDeltaBytes": 4079888,
+          "rssAfterBytes": 73089024
+        },
+        {
+          "elapsedMs": 2.248499999999993,
+          "heapUsedAfterBytes": 15603624,
+          "heapDeltaBytes": 4079936,
+          "rssAfterBytes": 73175040
+        },
+        {
+          "elapsedMs": 1.6042000000000058,
+          "heapUsedAfterBytes": 15604136,
+          "heapDeltaBytes": 4080280,
+          "rssAfterBytes": 73629696
+        }
+      ],
+      "status": "passed",
+      "label": "QuickSort",
+      "medianMs": 1.5934999999999988,
+      "medianHeapUsedBytes": 15603624,
+      "medianHeapDeltaBytes": 4079936,
+      "medianRssBytes": 73175040
+    },
+    {
+      "algorithm": "prefix",
+      "size": 5000,
+      "edges": 15000,
+      "operations": 100,
+      "samples": [
+        {
+          "elapsedMs": 0.10799999999998988,
+          "heapUsedAfterBytes": 11550240,
+          "heapDeltaBytes": 32664,
+          "rssAfterBytes": 65839104
+        },
+        {
+          "elapsedMs": 0.12000000000000455,
+          "heapUsedAfterBytes": 11545064,
+          "heapDeltaBytes": 29456,
+          "rssAfterBytes": 66211840
+        },
+        {
+          "elapsedMs": 0.16550000000000864,
+          "heapUsedAfterBytes": 11554136,
+          "heapDeltaBytes": 27856,
+          "rssAfterBytes": 66179072
+        },
+        {
+          "elapsedMs": 0.10360000000000014,
+          "heapUsedAfterBytes": 11554304,
+          "heapDeltaBytes": 27904,
+          "rssAfterBytes": 66191360
+        },
+        {
+          "elapsedMs": 0.14169999999998595,
+          "heapUsedAfterBytes": 11554816,
+          "heapDeltaBytes": 28248,
+          "rssAfterBytes": 66240512
+        }
+      ],
+      "status": "passed",
+      "label": "Búsqueda por prefijo",
+      "medianMs": 0.12000000000000455,
+      "medianHeapUsedBytes": 11554136,
+      "medianHeapDeltaBytes": 28248,
+      "medianRssBytes": 66191360
+    }
+  ]
+}

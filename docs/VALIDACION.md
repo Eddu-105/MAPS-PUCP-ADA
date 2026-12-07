@@ -72,3 +72,18 @@ Se eliminó el recorrido de referencia y su leyenda, y el resumen presenta únic
 - `npm test`: 9 aprobadas, 0 fallos.
 - `$env:PORT=4212; npx playwright test --output=test-results-cierres-sin-referencia`: 7 aprobadas, 0 fallos; 29,0 segundos de duración total.
 - Capturas regeneradas; revisada la presentación de la única ruta disponible.
+
+## Evidencias de rendimiento, volumen y aceptación (6 de diciembre de 2026)
+
+Se añadieron mediciones reales a la aplicación y al repositorio, consultables desde la sección Evidencias y documentadas en `docs/EVIDENCIAS.md`.
+
+- `npm run benchmark`: 22 combinaciones algoritmo/tamaño verificadas, con cinco muestras medidas por combinación; 2 tamaños de Floyd–Warshall omitidos de forma explícita. Entradas de 100, 500, 1.000 y 5.000 nodos, semilla 20261206. Tiempo con performance.now(); memoria heap y RSS del proceso, sin afirmar memoria exclusiva ni pico.
+- `npm run evidence:cases`: CP-01 a CP-05 aprobados, con esperado y obtenido reales en JSON y texto.
+- `npm test`: 13 pruebas aprobadas, incluidas cuatro de volumen.
+- `npm run test:stress`: 4 aprobadas; salida conservada en `docs/evidence/stress-results.txt`.
+- `npm ci`: dependencias reinstaladas y auditoría sin vulnerabilidades en esta ejecución. `npx playwright install chromium`: ejecutado correctamente.
+- `$env:PORT=4218; npm run test:browser -- --output=test-results-evidencias-final`: 13 pruebas aprobadas, 0 fallos, 27,7 segundos. Cinco casos CP con capturas y una prueba de acceso a la sección de evidencias, además de los siete flujos originales.
+- `npm run evidence:report`: genera las tablas documentadas desde los resultados. Comprueba la existencia de los cinco registros de navegador y las capturas.
+- `npm run evidence:capture`: actualiza capturas finales con el reporte completo, comprueba cinco enlaces CP y ausencia de desbordamiento del documento móvil.
+
+Se corrigió la anchura de las tablas tras inspeccionar la captura móvil: las columnas se desplazan dentro del contenedor y los casos omitidos ya no crean filas excesivamente altas. Después se repitió la suite y se regeneraron las capturas. Las muestras del benchmark, las omisiones y los límites de medición se conservaron sin reemplazarlos por estimaciones.

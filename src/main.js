@@ -1,3 +1,4 @@
+import {loadEvidence} from './ui/evidence.js';
 import {buildGraph} from './graph/graph.js';
 import {createCatalog} from './features/locations/catalog.js';
 import {calculateRoutes} from './features/routing/routes.js';
@@ -70,3 +71,5 @@ async function start() {
   setPick('destination');render();
 }
 start().catch(error => {console.error(error);const banner = document.getElementById('load-error');banner.hidden = false;banner.textContent = `${error.message}. Ejecuta npm start y abre http://127.0.0.1:4173 (no uses file://).`;});
+
+loadEvidence();

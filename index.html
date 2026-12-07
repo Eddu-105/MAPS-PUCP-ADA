@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Explora rutas y algoritmos en el campus PUCP. Demostración académica con simulación de cierres."><title>Maps PUCP · Laboratorio de rutas</title><link rel="stylesheet" href="styles.css"></head>
 <body>
-<header><a class="brand" href="./"><span class="brand-icon">M</span><span>Maps <b>PUCP</b><small>Laboratorio de rutas</small></span></a><nav><a href="#laboratorio">Algoritmos</a><a href="docs/mapaPUCP-PABELLONES.pdf" target="_blank" rel="noopener">Plano de referencia</a><span class="tag">Proyecto académico</span></nav></header>
+<header><a class="brand" href="./"><span class="brand-icon">M</span><span>Maps <b>PUCP</b><small>Laboratorio de rutas</small></span></a><nav><a href="#evidencias">Evidencias</a><a href="#laboratorio">Algoritmos</a><a href="docs/mapaPUCP-PABELLONES.pdf" target="_blank" rel="noopener">Plano de referencia</a><span class="tag">Proyecto académico</span></nav></header>
 <main><div class="intro"><div><p class="eyebrow">ANÁLISIS Y DISEÑO DE ALGORITMOS</p><h1>Un campus. Muchos caminos.</h1><p>Encuentra una ruta, cierra un sendero y descubre cómo cambia el recorrido.</p></div><div class="sector">CAMPUS COMPLETO<span>49 destinos · 88 senderos</span></div></div>
 <div id="load-error" role="alert" hidden></div>
 <div class="workspace">
@@ -16,5 +16,32 @@
 <section class="panel map-panel" aria-label="Mapa interactivo del campus"><div class="map-toolbar"><div><b>Explora el campus</b><span id="map-mode">Selecciona un destino o un sendero</span></div><div class="zoom"><button id="zoom-out" aria-label="Alejar mapa">−</button><button id="zoom-reset" aria-label="Restablecer zoom">100%</button><button id="zoom-in" aria-label="Acercar mapa">+</button></div></div><div id="map-viewport"><svg id="campus-map" viewBox="0 0 1548 840" role="group" aria-label="Plano del campus con destinos y tramos seleccionables"></svg></div><div class="legend"><span><i class="line route-line"></i>Ruta actual</span><span><i class="line closed-line"></i>Sendero cerrado</span><span><i class="legend-node"></i>Destino</span></div><div class="map-note"><b>Escenario de demostración</b><span>Plano de referencia PUCP · 2023. Senderos esquemáticos y distancias ficticias.</span></div><div class="itinerary"><h2>Tu recorrido</h2><ol id="steps"></ol></div></section>
 </div>
 <section id="laboratorio" class="panel laboratory"><div><p class="eyebrow">ALGORITMOS A LA VISTA</p><h2>Un resultado, distintas formas de verificarlo.</h2><p>Compara todos los pares con los mismos cierres del mapa. El buscador usa ambos ordenamientos y búsqueda binaria.</p></div><div class="lab-action"><button id="verify" class="primary">Verificar escenario actual</button><p id="verification" role="status">Listo para comparar Dijkstra y Floyd–Warshall.</p><small id="sort-status"></small></div></section>
+
+<section id="evidencias" class="panel evidence-panel" aria-labelledby="evidence-title">
+  <div class="evidence-heading">
+    <div><p class="eyebrow">VALIDACIÓN DEL PROYECTO</p><h2 id="evidence-title">Resultados que se pueden comprobar.</h2><p id="evidence-load-status" role="status">Cargando evidencias registradas…</p></div>
+    <a class="evidence-download" href="docs/EVIDENCIAS.md">Metodología y reproducción</a>
+  </div>
+  <h3>Rendimiento y volumen de datos</h3>
+  <p id="benchmark-summary"></p>
+  <p class="evidence-note">Tiempos por lote: 10 rutas para Dijkstra, 100 consultas para búsqueda por prefijo y una ejecución para los demás. Cada fila muestra la mediana de cinco repeticiones.</p>
+  <p class="evidence-scroll-hint">Desliza la tabla horizontalmente para ver todas las columnas.</p>
+  <div class="evidence-table-wrap" role="region" aria-label="Mediciones de rendimiento" tabindex="0">
+    <table id="benchmark-table"><caption>Grafos sintéticos de 100, 500, 1.000 y 5.000 nodos; distancias contrastadas con un mínimo conocido.</caption><thead><tr><th>Algoritmo</th><th>Nodos</th><th>Tramos</th><th>Operaciones por lote</th><th>Tiempo (ms/lote)</th><th>Heap usado (MiB)</th><th>RSS (MiB)</th><th>Resultado</th></tr></thead><tbody></tbody></table>
+  </div>
+  <details class="evidence-method"><summary>Equipo, método y límites de las mediciones</summary><p id="benchmark-environment"></p><p id="benchmark-method"></p><p id="benchmark-memory"></p><p>Floyd–Warshall se ejecuta hasta 500 nodos. Los tamaños de 1.000 y 5.000 se registran como omitidos, sin inventar tiempos. La fuerza bruta solo se utiliza en grafos pequeños de pruebas.</p></details>
+  <p class="evidence-links"><a href="data/evidence/benchmark.json">Muestras originales JSON</a><a href="data/evidence/benchmark.csv" download>Descargar CSV</a></p>
+  <h3>Casos de aceptación: esperado frente a obtenido</h3>
+  <div class="evidence-table-wrap" role="region" aria-label="Casos de aceptación" tabindex="0">
+    <table id="acceptance-table"><caption>CP-01 a CP-05, ejecutados sobre el mapa del campus.</caption><thead><tr><th>Caso</th><th>Escenario</th><th>Esperado</th><th>Obtenido</th><th>Estado</th><th>Evidencia de navegador</th></tr></thead><tbody></tbody></table>
+  </div>
+  <p id="browser-summary" class="evidence-note" role="status"></p>
+  <p class="evidence-links"><a href="data/evidence/acceptance.json">Resultados de los casos</a><a href="data/evidence/browser.json">Resultados del navegador</a><a href="docs/evidence/browser-results.txt">Salida de las pruebas</a></p>
+  <details class="evidence-method"><summary>Reproducir estas evidencias</summary><pre><code>npm ci
+npx playwright install chromium
+npm run evidence:generate
+npm test
+npm run test:browser</code></pre><p>Son resultados guardados de ejecuciones reales. Cerrar senderos en el mapa no modifica este registro; para actualizarlo, ejecuta los comandos de nuevo.</p></details>
+</section>
 <footer>Maps PUCP · Proyecto académico independiente<span>Sin geolocalización · Sin servicios externos · Datos editables en JSON</span></footer>
 </main><script type="module" src="src/main.js"></script></body></html>

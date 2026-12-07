@@ -1,0 +1,141 @@
+{
+  "generatedAt": "2026-12-07T02:19:58.107Z",
+  "status": "passed",
+  "total": 13,
+  "passed": 13,
+  "failed": 0,
+  "durationMs": 27704.648,
+  "tests": [
+    {
+      "title": "Buscador: mayúsculas, tildes, selección, sin coincidencias y teclado",
+      "status": "passed",
+      "durationMs": 5163,
+      "error": null
+    },
+    {
+      "title": "CP-01: ruta normal esperada frente a obtenida",
+      "status": "passed",
+      "durationMs": 5225,
+      "error": null
+    },
+    {
+      "title": "Ruta normal, desvío, múltiples cierres, aislamiento y reapertura",
+      "status": "passed",
+      "durationMs": 2002,
+      "error": null
+    },
+    {
+      "title": "CP-02: desvío tras cierre T05",
+      "status": "passed",
+      "durationMs": 2141,
+      "error": null
+    },
+    {
+      "title": "Mapa: selección de ambos puntos, mismo destino, cierre bidireccional e intercambio",
+      "status": "passed",
+      "durationMs": 2080,
+      "error": null
+    },
+    {
+      "title": "CP-03: varios cierres simultáneos",
+      "status": "passed",
+      "durationMs": 2140,
+      "error": null
+    },
+    {
+      "title": "Verificación de todos los pares y actualización al cambiar cierres",
+      "status": "passed",
+      "durationMs": 1941,
+      "error": null
+    },
+    {
+      "title": "CP-04: aislamiento elimina el recorrido",
+      "status": "passed",
+      "durationMs": 2156,
+      "error": null
+    },
+    {
+      "title": "Presentación de escritorio y móvil, zoom y recursos sin errores",
+      "status": "passed",
+      "durationMs": 2377,
+      "error": null
+    },
+    {
+      "title": "CP-05: reapertura, reset y extremos iguales",
+      "status": "passed",
+      "durationMs": 2451,
+      "error": null
+    },
+    {
+      "title": "Clic de sendero y flujo de búsqueda en móvil",
+      "status": "passed",
+      "durationMs": 2226,
+      "error": null
+    },
+    {
+      "title": "Las evidencias del proyecto están accesibles en la aplicación",
+      "status": "passed",
+      "durationMs": 1871,
+      "error": null
+    },
+    {
+      "title": "Campus completo: destinos de oeste a este y del norte al sur",
+      "status": "passed",
+      "durationMs": 2253,
+      "error": null
+    }
+  ],
+  "cases": [
+    {
+      "id": "CP-01",
+      "expected": "215 m",
+      "obtained": "215 m",
+      "screenshot": "docs/evidence/CP-01.png",
+      "status": "passed"
+    },
+    {
+      "id": "CP-02",
+      "expected": "500 m",
+      "obtained": "500 m",
+      "screenshot": "docs/evidence/CP-02.png",
+      "status": "passed"
+    },
+    {
+      "id": "CP-03",
+      "expected": "710 m",
+      "obtained": "710 m",
+      "screenshot": "docs/evidence/CP-03.png",
+      "status": "passed"
+    },
+    {
+      "id": "CP-04",
+      "expected": {
+        "message": "Destino desconectado",
+        "path": ""
+      },
+      "obtained": {
+        "message": "Destino desconectado",
+        "path": ""
+      },
+      "screenshot": "docs/evidence/CP-04.png",
+      "status": "passed"
+    },
+    {
+      "id": "CP-05",
+      "expected": {
+        "reopened": "215 m",
+        "reset": "215 m",
+        "identity": "0 m",
+        "closed": 0
+      },
+      "obtained": {
+        "reopened": "215 m",
+        "reset": "215 m",
+        "identity": "0 m",
+        "closed": 0
+      },
+      "screenshot": "docs/evidence/CP-05.png",
+      "status": "passed"
+    }
+  ]
+}

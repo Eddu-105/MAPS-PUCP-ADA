@@ -1,0 +1,15 @@
+Estado: passed
+Pruebas: 13; aprobadas: 13; fallidas: 0
+PASSED Buscador: mayúsculas, tildes, selección, sin coincidencias y teclado (5163 ms)
+PASSED CP-01: ruta normal esperada frente a obtenida (5225 ms)
+PASSED Ruta normal, desvío, múltiples cierres, aislamiento y reapertura (2002 ms)
+PASSED CP-02: desvío tras cierre T05 (2141 ms)
+PASSED Mapa: selección de ambos puntos, mismo destino, cierre bidireccional e intercambio (2080 ms)
+PASSED CP-03: varios cierres simultáneos (2140 ms)
+PASSED Verificación de todos los pares y actualización al cambiar cierres (1941 ms)
+PASSED CP-04: aislamiento elimina el recorrido (2156 ms)
+PASSED Presentación de escritorio y móvil, zoom y recursos sin errores (2377 ms)
+PASSED CP-05: reapertura, reset y extremos iguales (2451 ms)
+PASSED Clic de sendero y flujo de búsqueda en móvil (2226 ms)
+PASSED Las evidencias del proyecto están accesibles en la aplicación (1871 ms)
+PASSED Campus completo: destinos de oeste a este y del norte al sur (2253 ms)
