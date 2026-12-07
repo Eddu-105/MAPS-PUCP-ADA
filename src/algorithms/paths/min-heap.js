@@ -1,9 +1,6 @@
-// La raíz contiene la menor prioridad; insertar y extraer cuesta O(log H).
 export class MinHeap {
   #items = [];
   get size() { return this.#items.length; }
-  
-  // Inserta al final y hace subir el elemento hasta mantener el orden.
   push(value, priority) {
     const item = {value, priority};
     let i = this.#items.length;
@@ -15,8 +12,6 @@ export class MinHeap {
     }
     this.#items[i] = item;
   }
-
-  // Extrae la raíz y hace bajar su reemplazo por el hijo de menor prioridad.
   pop() {
     if (!this.size) return undefined;
     const first = this.#items[0], last = this.#items.pop();

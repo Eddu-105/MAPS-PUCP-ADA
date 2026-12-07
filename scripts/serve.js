@@ -1,4 +1,3 @@
-// Servidor estático local para cargar el HTML, los módulos y el JSON por HTTP.
 import http from 'node:http';
 import {readFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
